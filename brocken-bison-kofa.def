@@ -1,0 +1,27 @@
+[Info]
+name         = "Brocken Bison"
+displayname  = "Brocken Bison"
+versiondate  = 06,02,2007
+author       = "Dura7ll3ur, NinjaRicky" ; original by HÅh
+pal.defaults = 1,2
+mugenversion = 1.0
+localcoord   = 320,240
+
+[Files]
+cmd       = vega.cmd
+cns       = vega-N.cns	 
+st        = vega-N.cns	 
+st1       = vega-S.cns 
+st2       = vega-H.cns	 
+st3       = vega-2-3.cns
+stcommon  = common1.cns 
+sprite    = vega.sff 
+anim      = vega.air 
+sound     = vega.snd 
+
+pal1      = 00.act
+pal2      = 01.act
+pal3	  = 02.act
+pal4      = 06.act
+pal5      = 07.act
+pal6      = 05.act

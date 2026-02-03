@@ -1,0 +1,548 @@
+;=====================================================================
+[Statedef -2]
+
+[State -2, Fix Floating Walk]
+type = PosSet
+triggerall = stateno = 0 || stateno = 20 || stateno = 21 ; Khi đang Đứng hoặc Đi bộ
+trigger1 = Pos Y != 0  ; Nếu vị trí Y không phải mặt đất
+y = 0                  ; Bắt buộc gán về mặt đất
+
+[State -2, Force Land from Jump]
+type = ChangeState
+value = 52            ; Chuyển về State 52 (Landing)
+triggerall = StateNo = 50 || StateNo = 40 ; Khi đang nhảy
+trigger1 = Vel Y > 0  ; Đang rơi xuống
+trigger1 = Pos Y >= 0 ; Đã chạm đất (hoặc thấp hơn đất)
+
+
+[State -2,ex ]
+type = Explod
+triggerall = animelem = 3
+trigger1 = anim = 20 && numexplod(22) = 0
+anim = 7020
+ID = 22
+pos = 6,-5
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+
+[State -2,re ]
+type = RemoveExplod
+trigger1 = anim != 20
+ID = 22
+
+[State -2,ex ]
+type = Explod
+triggerall = animelem = 3
+trigger1 = anim = 21 && numexplod(23) = 0
+anim = 7020
+ID = 23
+facing = -1
+pos = 0,-5
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+
+[State -2,re ]
+type = RemoveExplod
+trigger1 = anim != 21
+ID = 23
+
+[State -2,ex ]
+type = Explod
+trigger1 = anim = 100 && numexplod(101) = 0
+anim = 7021
+ID = 101
+pos = 30,-5
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+
+[State -2,ex ]
+type = Explod
+trigger1 = anim = 100 && numexplod(101) = 1
+anim = 7022
+ID = 101
+pos = 30,-5
+scale = 1.5,1.2
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+
+[State -2,re ]
+type = RemoveExplod
+trigger1 = anim != 100
+ID = 101
+
+
+[State -2,ex ]
+type = Explod
+trigger1 = anim = 105 && numexplod(106) = 0
+anim = 7021
+ID = 106
+pos = -6,-5
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+facing = -1
+
+[State -2,ex ]
+type = Explod
+trigger1 = anim = 105 && numexplod(106) = 1
+anim = 7022
+ID = 106
+pos = -6,-5
+scale = 1.5,1.2
+bindtime = -1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+removetime = -1
+facing = -1
+
+[State -2,re ]
+type = RemoveExplod
+trigger1 = anim != 105
+ID = 106
+
+
+
+;---------------------------------------------------------------
+;----------------------     ܻ         -------------------------
+;---------------------------------------------------------------
+;     ܵ        Ե   ʽ    Var 趨
+[State 2300, Burn]
+type = Varset
+trigger1 = anim = 3501
+persistent = 0
+ignorehitpause = 1
+var(23) = 1
+
+
+[State 1000, VarSet]
+type = VarSet
+trigger1 = p2movetype != H
+v = 23
+value = 0
+persistent = 0
+;---------------------------------------------------------------
+;------------------------END OF STATE---------------------------
+;---------------------------------------------------------------
+
+;---------------------------------------------------------------
+;----------------------     ܻ         -------------------------
+;---------------------------------------------------------------
+;     ܵ        Ե   ʽ    Var 趨
+[State 2300, Burn]
+type = Varset
+trigger1 = Anim = 3630
+trigger1 = AnimElemTime(7) >= 0
+persistent = 0
+ignorehitpause = 1
+var(24) = 1
+
+
+[State 1000, VarSet]
+type = VarSet
+trigger1 = p2movetype != H
+v = 24
+value = 0
+persistent = 0
+;---------------------------------------------------------------
+;------------------------END OF STATE---------------------------
+;---------------------------------------------------------------
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = Command = "holddown"
+var(31) = 10
+
+[State -2,VarSet]
+type = Varadd
+trigger1 = var(31) > 0 && StateNo != 40 && Command != "holddown"
+var(31) = -1
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = MoveType = H || StateNo = 11
+var(31) = 0
+
+[State -2,AfterImageTime]
+type = AfterImageTime
+trigger1 = MoveType = H
+time = 0
+
+[State 1000,RemoveExplod]
+type = RemoveExplod
+trigger1 = StateNo != 1110 && StateNo != 3002
+trigger1 = MoveType = H && P1name = "cvsvega"
+id = 1150
+
+[State 1000,RemoveExplod]
+type = RemoveExplod
+trigger1 = StateNo != 1110 && StateNo != 3002
+trigger1 = MoveType = H && P1name = "cvsvega"
+id = 1151
+
+[State -2,VarSet]
+type = Varadd
+trigger1 = var(41) > 0
+var(41) = -1
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = MoveType != A
+var(41) = 0
+
+[State 1020, PalFX]
+type = PalFX
+trigger1 = GameTime % 2 && var(41) > 0
+time = 1
+add = 255,255,255
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = P2StateNo = [1000,2999)
+trigger1 = P2movetype = A
+var(34) = 1
+ignorehitpause = 1
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = var(34)
+var(35) = 1
+ignorehitpause = 1
+
+
+[State -2,Assertspecial]
+type = Assertspecial
+trigger1 = P2movetype = A
+flag = Nojugglecheck
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = var(35)
+var(35) = 0
+ignorehitpause = 1
+
+[State -2,VarSet]
+type = VarSet
+trigger1 = P2movetype != A
+var(34) = 0
+ignorehitpause = 1
+
+[State 5201, 4]
+type = NotHitBy
+triggerall = var(30) = 2
+trigger1 = Hitpausetime != 0
+value = SCA
+
+[State 150, 2]
+type = ChangeState
+trigger1 = Life <= 0 && SelfAnimExist(5950)
+trigger1 = StateNo = 5000 || StateNo = 5010
+trigger1 = PrevStateNo = 130 || PrevStateNo = 131
+value = 5950
+
+
+
+[State -2, Training]
+type = VarSet
+trigger1 = !var(44)
+trigger1 = ctrl
+trigger2 = RoundNo > 1
+var(44) = 1
+
+[State -2, Training]
+type = VarSet
+trigger1 = !var(44)
+trigger1 = Power >= const(data.power)
+trigger1 = RoundNo = 1 && MatchNo = 1 && NumPartner = 0 && NumEnemy = 1
+var(44) = 2
+
+; CPU
+[State 1000, 3]
+type = VarSet
+trigger1 = IsHomeTeam && Roundstate = 0 && Pos X > 0
+var(48) = 1
+
+
+
+[State -2, 4];  Ծϵͳ   
+type = varadd
+trigger1 = 1
+v = 25
+value = -1
+
+;---------------------------------------------------------------------------
+;===========================================================================
+[Statedef -3]
+;===========================================================================
+;---------------------------------------------------------------------------
+
+[State -3, Jumping Sound]
+type = PlaySnd
+triggerall = Time = 1
+trigger1 = stateno = 40 ;Jump
+value = S41,41
+
+
+;==============================================================
+; AI STYLE SELECTOR (VÔ HIỆU HÓA ĐỂ DÙNG CODE MỚI TRONG CMD)
+; var(50) = 0  -> chưa chọn
+; var(50) = 1  -> STYLE 1: Anti-Zoner Rushdown
+; var(50) = 2  -> STYLE 2: Footsies vs Rushdown
+;==============================================================
+
+; Reset style khi chưa vào combat
+;[State -3, Reset Style]
+;type = VarSet
+;trigger1 = RoundState != 2
+;v = 50
+;value = 0
+
+;--------------------------------------------------------------
+; Chọn STYLE 1: Anti-Zoner Rushdown
+; - Đối thủ hay đứng xa hoặc có projectile
+;--------------------------------------------------------------
+;[State -3, Choose Style 1]
+;type = VarSet
+;v = 50
+;triggerall = AILevel > 0
+;triggerall = RoundState = 2
+;triggerall = Time % 60 = 0        ; cập nhật mỗi 60 tick
+; Điều kiện: đối thủ đứng xa hoặc có projectile
+;trigger1 = Enemy, NumProj > 0
+;trigger2 = Enemy, NumProj = 0
+;trigger2 = P2BodyDist X > 150
+;value = 1
+
+;--------------------------------------------------------------
+; Chọn STYLE 2: Footsies vs Rushdown
+; - Đối thủ ít projectile, hay áp sát
+;--------------------------------------------------------------
+;[State -3, Choose Style 2]
+;type = VarSet
+;v = 50
+;triggerall = AILevel > 0
+;triggerall = RoundState = 2
+;triggerall = Time % 60 = 0
+; Điều kiện: không thỏa điều kiện style 1
+;trigger1 = Enemy, NumProj = 0
+;trigger1 = P2BodyDist X <= 150
+;value = 2
+
+;--------------------------------------------------------------
+; Nếu vì lý do gì đó vẫn = 0 thì mặc định dùng STYLE 2
+;--------------------------------------------------------------
+;[State -3, Default Style]
+;type = VarSet
+;v = 50
+;trigger1 = AILevel > 0
+;trigger1 = RoundState = 2
+;trigger1 = var(50) = 0
+;value = 2
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; AH    Ĵ   ϵͳ
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[State -3, 5]
+type = varset
+trigger1 = stateno = 10
+trigger1 = time = 0
+trigger2 = stateno = 100
+v = 25
+value = 20
+
+[State -3, 5]
+type = varset
+trigger1 = stateno = 52
+trigger1 = time = 0
+v = 25
+value = 0
+
+[State -3, 5]
+type = varset
+trigger1 = stateno = 40
+trigger1 = command != "holdup"
+v = 26
+value = 1
+
+[State -3, 5]
+type = varset
+trigger1 = stateno = 40
+trigger1 = command = "holdup"
+v = 26
+value = 0
+
+[State -3, 5]
+type = VelAdd
+trigger1 = stateno = 50
+trigger1 = anim = 41
+trigger1 = time = 1
+trigger1 = var(25) >= 1
+y = -0.6
+
+[State -3, 5]
+type = velset
+trigger1 = stateno = 50
+trigger1 = anim = 42
+trigger1 = time = 1
+trigger1 = var(25) >= 1
+x = 4.5
+
+[State -3, 5]
+type = velset
+trigger1 = stateno = 50
+trigger1 = anim = 43
+trigger1 = time = 1
+trigger1 = var(25) >= 1
+x = -4.5
+
+[State -3, 5]
+type = veladd
+trigger1 = stateno = 50
+trigger1 = time = 1
+trigger1 = var(26) = 1
+y = 3
+
+
+;--------------------------------------------
+
+[State -3, Landing Sound]
+type = PlaySnd
+triggerall = Time = 1
+trigger1 = stateno = 52 ;Land
+value = S51,51
+
+;---------------------------------------------------------------------
+;  _ b V          
+[State -3,PlaySnd]
+type = Stopsnd
+trigger1 = StateNo != 100
+channel = 2
+
+;---------------------------------------------------------------------------
+
+
+;---------------------------------------------------------------------
+
+
+
+;---------------------------------------------------------------------
+;     
+
+
+;--------------------------------------------------------------
+;  Ч   뿪ʼ
+;--------------------------------------------------------------
+
+
+;--------------------------------------------------------------
+;  Ч  ʼλ  
+;--------------------------------------------------------------
+[Statedef 23680]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -10
+
+[State 3680, 4]
+type = changeanim
+trigger1 = time%2 = 0
+value = 99999
+
+[State 3680, 4]
+type = ChangeAnim
+triggerall = time%2 = 1
+trigger1 = ((root,anim = [0,99999]) && root,movetype != H)
+trigger2 = (root,anim = [5000,9999])
+value = root,anim
+elem = root,animelemno(0)
+ignorehitpause = 1
+persistent = 1
+
+[State 3680, 0]
+type = PalFX
+trigger1 = time = 0
+time = -1
+add = 224,88,0
+sinadd = 48,50,32,16
+;add = 248,232,192
+
+[State 3680,0]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 3680, 4]
+type=BindToParent
+trigger1 = 1
+time = -1
+facing = 1
+pos = (1+ifelse(Parent,fvar(36) = 1,-1,0)+ifelse(Parent,fvar(36) = 2,-2,0))*ifelse(Facing = -1,-1,1),0
+;--------------------------------------------------------------
+;  Ч  
+;--------------------------------------------------------------
+[Statedef 23681]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+anim = 99999
+sprpriority = -10
+
+[State 3680,1]
+type = ParentVarSet
+trigger1 = RootDist X > 0 && RootDist X < 52
+fvar(36) = 1
+
+[State 3680,1]
+type = ParentVarSet
+trigger1 = RootDist X < 0
+fvar(36) = 0
+
+[State 3680,1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+;--------------------------------------------------------------
+;  Ч  
+;--------------------------------------------------------------
+[Statedef 23682]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+anim = 99999
+sprpriority = -10
+
+[State 3680,1]
+type = ParentVarSet
+trigger1 = RootDist X < 0 && RootDist X > 52
+fvar(36) = 1
+
+[State 3680,1]
+type = ParentVarSet
+trigger1 = RootDist X > 0
+fvar(36) = 2
+
+[State 3680,1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+;--------------------------------------------------------------
+;  Ч       
+;--------------------------------------------------------------
